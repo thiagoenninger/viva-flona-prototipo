@@ -86,7 +86,8 @@ function Berco() {
           <h2 className="t-chapter">O berço da siderurgia brasileira.</h2>
           <p className="body-text">
             A Floresta Nacional de Ipanema preserva parte importante da história industrial brasileira,
-            incluindo o conjunto da Real Fábrica de Ferro São João de Ipanema.
+            incluindo o conjunto da Real Fábrica de Ferro São João de Ipanema, do século XIX, um dos
+            marcos fundadores da industrialização no Brasil.
           </p>
           <p className="body-text body-text--soft">
             Sob gestão do ICMBio, o local reúne patrimônio industrial, histórico, arqueológico e arquitetônico,
@@ -97,13 +98,13 @@ function Berco() {
           </p>
           <dl className="facts">
             <div><dt>120 km</dt><dd>da capital paulista</dd></div>
-            <div><dt>Iperó e Araçoiaba da Serra</dt><dd>São Paulo</dd></div>
-            <div><dt>ICMBio</dt><dd>unidade de conservação federal</dd></div>
+            <div><dt>Iperó, Araçoiaba da Serra e Capela do Alto</dt><dd>São Paulo</dd></div>
+            <div><dt>ICMBio</dt><dd>unidade de conservação federal, gestão do ICMBio</dd></div>
           </dl>
           <ol className="berco__spaces" aria-label="Os três espaços do projeto">
-            <li><a href="#casa-da-guarda"><b>02</b><span>Casa da Guarda</span><i>História, território e patrimônio</i></a></li>
-            <li><a href="#armas-brancas"><b>03</b><span>Casa de Armas Brancas</span><i>Cultura, arte e novas experiências</i></a></li>
-            <li><a href="#espaco-multiuso"><b>04</b><span>Espaço Multiuso</span><i>Natureza, meio ambiente e sustentabilidade</i></a></li>
+            <li><a href="#casa-da-guarda"><b>01</b><span>Casa da Guarda</span><i>Território e patrimônio</i></a></li>
+            <li><a href="#armas-brancas"><b>02</b><span>Casa de Armas Brancas</span><i>Cultura, arte e novas experiências</i></a></li>
+            <li><a href="#espaco-multiuso"><b>03</b><span>Espaço Multiuso</span><i>Arte, meio ambiente e sustentabilidade</i></a></li>
           </ol>
         </div>
         <div className="berco__visual">

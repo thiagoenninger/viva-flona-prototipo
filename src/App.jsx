@@ -35,12 +35,12 @@ export default function App() {
       <main>
         <HeroSection />
         <FlonaSection />
-        <ChapterBreak id="casa-da-guarda" n="01" name="Casa da Guarda" tagline="História, território e patrimônio" dir="up" />
+        <ChapterBreak id="casa-da-guarda" n="01" name="Casa da Guarda" tagline="Território e patrimônio" dir="up" />
         <HeritageSection />
         <TransformationSection />
         <ChapterBreak id="armas-brancas" n="02" name="Casa de Armas Brancas" tagline="Cultura, arte e novas experiências" dir="left" />
         <ArmasBrancasSection />
-        <ChapterBreak id="espaco-multiuso" n="03" name="Espaço Multiuso" tagline="Natureza, meio ambiente e sustentabilidade" dir="right" />
+        <ChapterBreak id="espaco-multiuso" n="03" name="Espaço Multiuso" tagline="Arte, meio ambiente e sustentabilidade" dir="right" />
         <MultiusoSection />
         <ClosingSection />
       </main>
