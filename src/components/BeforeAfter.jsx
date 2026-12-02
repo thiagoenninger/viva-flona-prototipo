@@ -7,7 +7,7 @@ import useReducedMotion from '../hooks/useReducedMotion'
  * recortada por clip-path. Mouse, toque (touch-action: pan-y preserva o scroll
  * vertical da página) e teclado (setas, Home, End).
  */
-export default function BeforeAfter({ before, after, beforeLabel = 'ATUAL', afterLabel = 'PROPOSTA', alt }) {
+export default function BeforeAfter({ before, after, beforeLabel = 'ATUAL', afterLabel = 'PROPOSTA', alt, ariaLabel = 'Comparar fachada atual e proposta', ratio }) {
   const root = useRef(null)
   const dragging = useRef(false)
   const [pos, setPos] = useState(50)
@@ -55,7 +55,7 @@ export default function BeforeAfter({ before, after, beforeLabel = 'ATUAL', afte
     <div
       ref={root}
       className="ba"
-      style={{ '--pos': `${pos}%` }}
+      style={ratio ? { '--pos': `${pos}%`, aspectRatio: ratio } : { '--pos': `${pos}%` }}
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
     >
       <img className="ba__img" src={after} alt={`${alt} — ${afterLabel.toLowerCase()} (imagem conceitual)`} loading="lazy" draggable="false" />
@@ -64,7 +64,7 @@ export default function BeforeAfter({ before, after, beforeLabel = 'ATUAL', afte
       <span className="ba__label ba__label--r">{afterLabel}</span>
       <div
         className="ba__handle" role="slider" tabIndex={0}
-        aria-label="Comparar fachada atual e proposta"
+        aria-label={ariaLabel}
         aria-orientation="horizontal" aria-valuemin={0} aria-valuemax={100}
         aria-valuenow={Math.round(pos)} aria-valuetext={`${Math.round(pos)}% da imagem atual visível`}
         onKeyDown={onKey}

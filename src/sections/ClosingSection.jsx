@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP, MQ, img } from '../lib'
-import { CONTACT, LEAD_FORM } from '../data/sponsorshipTiers'
+import { CONTACT, LEAD_FORM } from '../data/contact'
+import { FISCAL_NOTE } from '../data/espacos'
 
 // Ordem: Lei Rouanet / ICMBio / ICQ / MinC. `size` = altura (px) em desktop, ajustada para equilibrar o peso visual.
 const LOGOS = [
@@ -69,7 +70,7 @@ function LeadForm() {
 }
 
 /* ───────── Convite final ───────── */
-export default function SponsorshipClosing() {
+export default function ClosingSection() {
   const root = useRef(null)
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -91,11 +92,11 @@ export default function SponsorshipClosing() {
   }, { scope: root })
 
   return (
-    <section className="fim" ref={root} data-theme="dark">
+    <section id="patrocinio" className="fim" ref={root} data-theme="dark">
       <div className="stage fim__stage">
         <div className="fim__photo">
           <img className="cover" src={img('fachada-hero')} loading="lazy" decoding="async"
-               alt="Casa da Guarda, Floresta Nacional de Ipanema" />
+               alt="Floresta Nacional de Ipanema" />
         </div>
         <div className="fim__wash" aria-hidden="true" />
         <div className="fim__content">
@@ -105,12 +106,10 @@ export default function SponsorshipClosing() {
             <span className="fim__line" aria-hidden="true"><span>dessa história.</span></span>
           </h2>
           <p className="fim__text t-sub">
-            Conheça as possibilidades de participação e ajude a construir um novo capítulo para a Casa da Guarda.
+            Revitalização, preservação e ativação cultural e ambiental da Floresta Nacional de Ipanema: três espaços, uma única iniciativa.
           </p>
           <div className="fim__cta">
             <LeadForm />
-            <a className="btn btn--ghost fim__pdf" href={`${import.meta.env.BASE_URL}viva-flona-casa-da-guarda.pdf`}
-             target="_blank" rel="noopener noreferrer">Saiba mais sobre o projeto!<span className="sr-only"> (abre o PDF em nova aba)</span></a>
           </div>
         </div>
         <footer className="fim__foot">
@@ -120,10 +119,10 @@ export default function SponsorshipClosing() {
                 style={{ '--lh': `${l.size}px` }} loading="lazy" decoding="async" /></li>
             ))}
           </ul>
-          <p className="fim__brand">Viva Flona <span>Ipanema</span> · Casa da Guarda</p>
+          <p className="fim__brand">Viva Flona <span>Ipanema</span> · Três espaços, uma iniciativa</p>
           <p className="caption">
             {CONTACT.org} · {CONTACT.person} · <a href={MAIL}>{CONTACT.email}</a> · <a href={CONTACT.phoneHref}>{CONTACT.phone}</a><br />
-            Iniciativa ICMBio · Realização em parceria com Instituto Cultural Quattro. Perspectivas de restauro são estudos preliminares, sujeitos a aprovações.
+            Iniciativa ICMBio · Realização em parceria com Instituto Cultural Quattro. {FISCAL_NOTE} Perspectivas de restauro são estudos preliminares, sujeitos a aprovações.
           </p>
         </footer>
       </div>

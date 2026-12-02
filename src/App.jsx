@@ -3,9 +3,12 @@ import { ScrollTrigger, IMAGES, img } from './lib'
 import Header from './components/Header'
 import VerticalScrollProgress from './components/VerticalScrollProgress'
 import HeroSection from './sections/HeroSection'
-import HeritageSection from './sections/HeritageSection'
+import HeritageSection, { FlonaSection } from './sections/HeritageSection'
 import TransformationSection from './sections/TransformationSection'
-import SponsorshipSection from './sections/SponsorshipSection'
+import ChapterBreak from './components/ChapterBreak'
+import ArmasBrancasSection from './sections/ArmasBrancasSection'
+import MultiusoSection from './sections/MultiusoSection'
+import ClosingSection from './sections/ClosingSection'
 
 export default function App() {
   useEffect(() => {
@@ -31,9 +34,15 @@ export default function App() {
       <VerticalScrollProgress />
       <main>
         <HeroSection />
+        <FlonaSection />
+        <ChapterBreak id="casa-da-guarda" n="01" name="Casa da Guarda" tagline="História, território e patrimônio" dir="up" />
         <HeritageSection />
         <TransformationSection />
-        <SponsorshipSection />
+        <ChapterBreak id="armas-brancas" n="02" name="Casa de Armas Brancas" tagline="Cultura, arte e novas experiências" dir="left" />
+        <ArmasBrancasSection />
+        <ChapterBreak id="espaco-multiuso" n="03" name="Espaço Multiuso" tagline="Natureza, meio ambiente e sustentabilidade" dir="right" />
+        <MultiusoSection />
+        <ClosingSection />
       </main>
     </>
   )

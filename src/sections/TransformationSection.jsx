@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 import { gsap, ScrollTrigger, useGSAP, reveal, MQ, img } from '../lib'
+import { InvestPanel } from '../components/EspacoParts'
+import { PDFS, GUARDA } from '../data/espacos'
 import ChapterTitle from '../components/ChapterTitle'
 import BeforeAfter from '../components/BeforeAfter'
 
@@ -20,7 +22,6 @@ function Transformar() {
       // O verde sobe a partir da base; a palavra emerge junto, sem esperar a cor terminar
       tl.fromTo(q('.tr__green'), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'power2.inOut' }, 0)
         .fromTo(q('.tr__word'), { opacity: 0, y: 60 * k }, { opacity: 1, y: 0, duration: 1.4, ease: 'power2.out' }, 0.3)
-        .fromTo(q('.tr__sub'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.4)
         .to({}, { duration: 0.6 })
     })
   }, { scope: root })
@@ -31,7 +32,6 @@ function Transformar() {
         <div className="tr__green" aria-hidden="true" />
         <div className="tr__content">
           <p className="tr__word t-hero" aria-hidden="true">Transformar</p>
-          <p className="tr__sub kicker">03 — A transformação</p>
         </div>
       </div>
     </section>
@@ -68,7 +68,7 @@ function Partida() {
     <section className="partida" ref={root} data-theme="dark">
       <div className="partida__grid">
         <div className="partida__head">
-          <ChapterTitle n="03" label="A transformação" />
+          <ChapterTitle n="01" label="Casa da Guarda · A transformação" />
           <h2 className="t-chapter">Preservar a história. Criar novos encontros.</h2>
           <p className="body-text">
             O projeto prevê a recuperação do edifício histórico e sua ativação como espaço cultural e educativo aberto à visitação.
@@ -111,7 +111,7 @@ function Fachada() {
     <section className="fachada" ref={root} data-theme="light">
       <div className="fachada__grid">
         <div className="fachada__copy">
-          <ChapterTitle n="03" label="Fachada" />
+          <ChapterTitle n="01" label="Casa da Guarda · Fachada" />
           <h2 className="t-chapter">Uma arquitetura histórica preparada para receber novos usos.</h2>
           <p className="hint"><i aria-hidden="true" />Arraste o controle</p>
           <p className="caption fachada__note">
@@ -154,8 +154,11 @@ function SalaoTransforma() {
         .fromTo(q('.st__tag--prop'), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 3.2)
         .fromTo(q('.st__note'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, 3.6)
         .fromTo(q('.st__uses li'), { opacity: 0, y: 20 * k }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.4, ease: 'power2.out' }, 4.4)
-        // Final: a imagem e o degradê passam a ser os do capítulo 04 (idênticos, por baixo); só os textos seguem a rolagem
-        .to([q('.st__imgs'), q('.st__shade')], { opacity: 0, duration: 0.3 }, 6.2)
+        // Fecho: a lista cede lugar ao investimento, sobre a mesma foto
+        .to(q('.st__title, .st__uses, .st__note, .st__tags'), { opacity: 0, y: -16 * k, duration: 0.9, ease: 'power1.in' }, 6.6)
+        .fromTo(q('.st__veil'), { opacity: 0 }, { opacity: 1, duration: 1 }, 6.6)
+        .fromTo(q('.st__invest'), { opacity: 0, y: 30 * k }, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 7.3)
+        .to({}, { duration: 1.4 })
     })
   }, { scope: root })
 
@@ -169,8 +172,9 @@ function SalaoTransforma() {
                alt="Proposta conceitual: salão com recepção, balcão de atendimento, painéis informativos e exposição" />
         </div>
         <div className="st__shade" aria-hidden="true" />
+        <div className="st__veil" aria-hidden="true" />
         <div className="st__title">
-          <ChapterTitle n="03" label="Salão principal" />
+          <ChapterTitle n="01" label="Casa da Guarda · Salão principal" />
           <h2 className="t-chapter">De edifício histórico a espaço de cultura e conhecimento.</h2>
         </div>
         <div className="st__tags" aria-live="polite">
@@ -183,6 +187,7 @@ function SalaoTransforma() {
         <p className="caption st__note">
           Estudo preliminar, sujeito a ajustes, detalhamento técnico e aprovações dos órgãos responsáveis.
         </p>
+        <InvestPanel className="st__invest" invest={GUARDA.invest} pdf={PDFS.guarda} space="a Casa da Guarda" />
         <p className="st__hint caption" aria-hidden="true">Role para revelar a proposta</p>
       </div>
     </section>

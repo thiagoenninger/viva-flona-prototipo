@@ -1,0 +1,73 @@
+/* Convite final — e-mail + botão, e PDF no canto inferior direito */
+.fim__cta { margin-top: 2rem; opacity: 0; }
+.fim__text { font-size: clamp(15px, min(1.45vw, 2.7vh), 22px); }
+.lead { max-width: 34em; }
+.lead__row { display: flex; gap: 10px; }
+.lead__row input[type='email'] {
+  flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 18px; border-radius: 16px;
+  border: 1px solid #fff; background: rgba(10, 18, 14, 0.35); color: var(--branco);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
+  font: 500 15px / 1 var(--font-title);
+}
+.lead__row input::placeholder { color: rgba(247, 243, 234, 0.7); text-overflow: ellipsis; }
+.lead__row input:focus-visible { outline: 2px solid var(--terracota); outline-offset: 2px; }
+.lead__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lead__send {
+  flex: none; min-height: 48px; padding: 0 24px; border-radius: 16px; background: var(--terracota); color: var(--branco);
+  font: 700 12px / 1 var(--font-title); letter-spacing: 0.18em; text-transform: uppercase; transition: background 0.25s ease;
+}
+.lead__send:hover:not(:disabled) { background: #c4784d; }
+.lead__send:disabled { opacity: 0.6; cursor: progress; }
+.lead__msg { min-height: 1.5em; margin-top: 0.8rem; font-size: 13.5px; line-height: 1.45; }
+.lead__msg[data-state='error'] { color: #ffd9c7; }
+.lead__msg a { text-decoration: underline; text-underline-offset: 3px; }
+
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 16px; text-align: center;
+  font: 700 12px / 1.2 var(--font-title); letter-spacing: 0.18em; text-transform: uppercase; color: var(--branco);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.btn--ghost { border: 1px solid #fff; background: rgba(10, 18, 14, 0.35); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+.btn--ghost:hover { background: rgba(247, 243, 234, 0.16); }
+.fim__foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Logos institucionais: canto inferior direito, alinhados ao topo do texto "Viva Flona Ipanema · Casa da Guarda" */
+.fim__logos { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px clamp(18px, 2vw, 32px); }
+.fim__logos li { list-style: none; margin: 0; padding: 0; }
+.fim__logos img { display: block; height: var(--lh); width: auto; max-width: none; }
+@media (min-width: 1100px) {
+  .fim__foot { position: absolute; }
+  .fim__logos { position: absolute; top: 0; right: 0; flex-wrap: nowrap; }
+  .fim__foot .caption { max-width: calc(100% - 560px); }
+}
+@media (max-width: 1099px) {
+  .fim__logos { order: 3; justify-content: flex-start; margin-top: 0.4rem; }
+}
+@media (max-width: 767px) {
+  .fim__logos { gap: 10px 16px; }
+  .fim__logos img { height: calc(var(--lh) * 0.7); }
+}
+
+@media (max-height: 760px) and (min-width: 768px) {
+  .btn, .lead__row input[type='email'], .lead__send { min-height: 42px; }
+  .fim__cta { margin-top: 1.2rem; }
+}
+
+@media (max-width: 767px) {
+  .lead__row { flex-direction: column; }
+  .lead__row input[type='email'] { font-size: 13px; padding: 0 14px; }
+  .lead__send { width: 100%; }
+}
+
+/* Celulares baixos: compacta a tela final para o rodapé (com logos) não encostar nos botões */
+@media (max-width: 767px) and (max-height: 760px) {
+  .fim__content { top: 46%; transform: translateY(-58%); }
+  .fim__title { font-size: clamp(30px, 9.2vw, 38px); margin-bottom: 0.9rem; }
+  .fim__cta { margin-top: 0.9rem; }
+  .fim__foot { bottom: 2.4vh; }
+  .fim__logos img { height: calc(var(--lh) * 0.58); }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .fim__brand { display: none; }
+}

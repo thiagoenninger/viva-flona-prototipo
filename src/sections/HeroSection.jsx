@@ -45,7 +45,7 @@ export default function HeroSection() {
   }, { scope: root })
 
   return (
-    <section id="lugar" className="hero" ref={root} data-theme="dark" aria-label="Capítulo 1 — O lugar">
+    <section id="lugar" className="hero" ref={root} data-theme="dark" aria-label="Capítulo 1 — Floresta Nacional de Ipanema">
       <div className="stage hero__stage">
         <div className="hero__layer hero__facade">
           <img className="cover" src={img('fachada-hero')} fetchPriority="high" decoding="async"
@@ -59,7 +59,7 @@ export default function HeroSection() {
 
         <div className="hero__scene hero__scene--1">
           <h1 className="t-hero hero__reveal">Uma história que<br />merece continuar.</h1>
-          <p className="hero__sub hero__reveal">Casa da Guarda — Floresta Nacional de Ipanema</p>
+          <p className="hero__sub hero__reveal">Viva Flona Ipanema — Floresta Nacional de Ipanema</p>
         </div>
 
         <div className="hero__scene hero__scene--2">

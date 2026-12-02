@@ -18,8 +18,7 @@ function Memoria() {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
       })
-      tl.fromTo(q('.mem__veil'), { opacity: 1 }, { opacity: 0, duration: 0.9 }, 0)
-        .fromTo(q('.mem__img'), { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: final, duration: 3, ease: 'power2.inOut' }, 1.0)
+      tl.fromTo(q('.mem__img'), { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: final, duration: 3, ease: 'power2.inOut' }, 1.0)
         .fromTo(q('.mem__img img'), { scale: 1 + 0.16 * k }, { scale: 1, duration: 3 }, 1.0)
         .fromTo(q('.stage'), { backgroundColor: '#202722' }, { backgroundColor: '#EDE5D7', duration: 2.4 }, 1.4)
         .fromTo(q('.mem__copy > *'), { opacity: 0, y: 40 * k }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.45, ease: 'power2.out' }, 3.2)
@@ -34,9 +33,8 @@ function Memoria() {
           <img className="cover" src={img('salao')} loading="lazy" decoding="async"
                alt="Grande salão da Casa da Guarda, com paredes de pedra, colunas de ferro e vigas de madeira" />
         </div>
-        <div className="mem__veil" aria-hidden="true" />
         <div className="mem__copy">
-          <ChapterTitle n="02" label="O patrimônio" />
+          <ChapterTitle n="01" label="Casa da Guarda · O patrimônio" />
           <h2 className="t-chapter">As paredes guardam histórias.</h2>
           <p className="body-text">
             Pedra, ferro e madeira preservam marcas de diferentes momentos da história deste território.
@@ -84,7 +82,7 @@ function Berco() {
       </div>
       <div className="berco__inner">
         <div className="berco__copy">
-          <ChapterTitle n="02" label="Berço da siderurgia" />
+          <ChapterTitle label="Floresta Nacional de Ipanema" />
           <h2 className="t-chapter">O berço da siderurgia brasileira.</h2>
           <p className="body-text">
             A Floresta Nacional de Ipanema preserva parte importante da história industrial brasileira,
@@ -94,11 +92,19 @@ function Berco() {
             Sob gestão do ICMBio, o local reúne patrimônio industrial, histórico, arqueológico e arquitetônico,
             áreas preservadas de Mata Atlântica, ciência e visitação pública.
           </p>
+          <p className="body-text body-text--soft">
+            É neste território que o VIVA FLONA IPANEMA reúne três projetos complementares, cada um com sua identidade e sua vocação.
+          </p>
           <dl className="facts">
             <div><dt>120 km</dt><dd>da capital paulista</dd></div>
             <div><dt>Iperó e Araçoiaba da Serra</dt><dd>São Paulo</dd></div>
             <div><dt>ICMBio</dt><dd>unidade de conservação federal</dd></div>
           </dl>
+          <ol className="berco__spaces" aria-label="Os três espaços do projeto">
+            <li><a href="#casa-da-guarda"><b>02</b><span>Casa da Guarda</span><i>História, território e patrimônio</i></a></li>
+            <li><a href="#armas-brancas"><b>03</b><span>Casa de Armas Brancas</span><i>Cultura, arte e novas experiências</i></a></li>
+            <li><a href="#espaco-multiuso"><b>04</b><span>Espaço Multiuso</span><i>Natureza, meio ambiente e sustentabilidade</i></a></li>
+          </ol>
         </div>
         <div className="berco__visual">
           <figure className="berco__photo">
@@ -151,7 +157,7 @@ function Ferro() {
   return (
     <section className="ferro" ref={root} data-theme="dark">
       <div className="ferro__head">
-        <ChapterTitle n="02" label="Detalhes" />
+        <ChapterTitle n="01" label="Casa da Guarda · Detalhes" />
         <h2 className="t-sub ferro__title">Ferro, pedra e memória.</h2>
       </div>
       <div className="ferro__grid">
@@ -199,7 +205,7 @@ function Janela() {
     <section className="janela" ref={root} data-theme="black">
       <div className="janela__grid">
         <div className="janela__copy">
-          <ChapterTitle n="02" label="A paisagem" />
+          <ChapterTitle n="01" label="Casa da Guarda · A paisagem" />
           <h2 className="t-sub">A história também vive do lado de fora.</h2>
           <p className="body-text">
             Preservar a Casa da Guarda é também criar novas formas de conhecer o território, sua paisagem e sua história.
@@ -218,11 +224,14 @@ function Janela() {
   )
 }
 
+export function FlonaSection() {
+  return <div id="flona"><Berco /></div>
+}
+
 export default function HeritageSection() {
   return (
     <div id="patrimonio">
       <Memoria />
-      <Berco />
       <Ferro />
       <Janela />
     </div>
