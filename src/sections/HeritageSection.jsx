@@ -91,7 +91,7 @@ function Berco() {
           </p>
           <p className="body-text body-text--soft">
             Sob gestão do ICMBio, o local reúne patrimônio industrial, histórico, arqueológico e arquitetônico,
-            áreas preservadas de Mata Atlântica, ciência e visitação pública.
+            áreas preservadas de Mata Atlântica e Cerrado, ciência e visitação pública.
           </p>
           <p className="body-text body-text--soft">
             É neste território que o VIVA FLONA IPANEMA reúne três projetos complementares, cada um com sua identidade e sua vocação.
